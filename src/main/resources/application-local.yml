@@ -32,6 +32,8 @@ security:
     calendar-token-key: ${CALENDAR_TOKEN_ENCRYPTION_KEY}
 
 app:
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:5173,https://timo.kr
   oauth2:
     allowed-frontend-urls: ${FRONTEND_URLS}
   calendar:

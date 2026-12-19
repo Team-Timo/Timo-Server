@@ -41,6 +41,8 @@ security:
     calendar-token-key: ${CALENDAR_TOKEN_ENCRYPTION_KEY}
 
 app:
+  cors:
+    allowed-origins: https://timo.kr
   oauth2:
     allowed-frontend-urls: ${FRONTEND_URLS}
   calendar:
