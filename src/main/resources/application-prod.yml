@@ -49,6 +49,11 @@ app:
   auth:
     cookie-secure: true
 
+swagger:
+  auth:
+    username: ${SWAGGER_USERNAME}
+    password: ${SWAGGER_PASSWORD}
+
 jwt:
   secret: ${JWT_SECRET}
   access-token-expires-in-seconds: 1800
