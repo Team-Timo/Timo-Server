@@ -41,6 +41,7 @@ import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.Length;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
@@ -111,7 +112,7 @@ public class Todo extends BaseTimeEntity {
 	private Long tagId;
 
 	@Lob
-	@Column(name = "memo")
+	@Column(name = "memo", length = Length.LONG32)
 	private String memo;
 
 	@Enumerated(EnumType.STRING)
