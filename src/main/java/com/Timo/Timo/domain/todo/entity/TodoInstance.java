@@ -21,6 +21,7 @@ import jakarta.persistence.UniqueConstraint;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.Length;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -60,7 +61,7 @@ public class TodoInstance extends BaseTimeEntity {
     private TodoTimerStatus timerStatus = TodoTimerStatus.STOPPED;
 
     @Lob
-    @Column(name = "memo")
+    @Column(name = "memo", length = Length.LONG32)
     private String memo;
 
     public static TodoInstance of(Todo todo, LocalDate date, int sortOrder) {
