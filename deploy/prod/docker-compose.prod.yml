@@ -1,3 +1,7 @@
+# 서버 폴더 이름(~/timo-deploy)에서 정해지던 프로젝트 이름을 고정해,
+# 기존 볼륨(timo-deploy_redis-data 등)을 그대로 사용한다.
+name: timo-deploy
+
 services:
   redis:
     image: redis:7-alpine
@@ -16,7 +20,7 @@ services:
       start_period: 5s
 
   app-blue:
-    image: ghcr.io/team-timo/timo-server:latest
+    image: ghcr.io/team-timo/timo-server:prod
     container_name: timo-app-blue
     restart: unless-stopped
     depends_on:
@@ -38,7 +42,7 @@ services:
       start_period: 60s
 
   app-green:
-    image: ghcr.io/team-timo/timo-server:latest
+    image: ghcr.io/team-timo/timo-server:prod
     container_name: timo-app-green
     restart: unless-stopped
     depends_on:
