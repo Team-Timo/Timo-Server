@@ -4,10 +4,10 @@
 
 ## 설정 파일
 
-- 공통 설정은 `src/main/resources/application.yml`, 환경별 설정은 `application-local.yml`과 `application-prod.yml`에 있다. 환경별 값이 필요한 키는 두 프로파일과 실제 배포 환경을 함께 확인한다.
+- 공통 설정은 `src/main/resources/application.yml`, 환경별 설정은 `application-local.yml`, `application-dev.yml`, `application-prod.yml`에 있다. 환경별 값이 필요한 키는 세 프로파일과 실제 배포 환경(dev·prod 서버의 `.env`)을 함께 확인한다.
 - 현재 코드는 `@Value`를 사용한다. 설정 항목이 많아져 묶을 필요가 있을 때 Java `@ConfigurationProperties` 도입을 별도로 검토한다.
 - `${ENV_VAR}`를 추가할 때는 필요한 프로파일·배포 설정·로컬 실행 방법을 함께 갱신한다. 실제 비밀번호·토큰·키는 문서나 Git에 넣지 않는다. 예시값은 명백한 플레이스홀더만 사용한다.
-- CORS 허용 출처는 `global/config/CorsConfig.java`, JWT 유효기간은 `application-*.yml`, 리디렉션 및 쿠키 정책은 `global/auth/`와 프로파일 설정의 조합으로 정해진다. 한 파일만 바꾸고 끝내지 않는다.
+- CORS 허용 출처는 각 프로파일의 `app.cors.allowed-origins`와 `global/config/CorsConfig.java`, JWT 유효기간은 `application-*.yml`, 리디렉션 및 쿠키 정책은 `global/auth/`와 프로파일 설정의 조합으로 정해진다. 한 파일만 바꾸고 끝내지 않는다.
 
 ## 인증 흐름
 

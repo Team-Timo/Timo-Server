@@ -16,7 +16,7 @@ Prometheus가 수집한 서버 메트릭을 Grafana Alerting으로 평가하고,
 3. 알림 정책이 알림을 Contact Point로 보낸다. Contact Point `monitoring-alert`에는 Discord 연동만 있다.
 4. 메시지 본문은 Grafana 알림 템플릿(`timo.message`)으로 만든다. 요약, 설명, 환경, 상태와 Grafana 링크(규칙 보기·알림 일시 중지·대시보드·패널)를 담는다.
 
-Prometheus와 Grafana는 `deploy/docker-compose.prod.yml`로 운영 서버(EC2)에서 실행한다.
+Prometheus와 Grafana는 `deploy/prod/docker-compose.prod.yml`로 운영 서버(EC2)에서 실행한다.
 
 ## 알림 관리 방식
 
