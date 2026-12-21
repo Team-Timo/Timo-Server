@@ -33,7 +33,7 @@
 - API를 추가·변경하면 기존 `.../docs/{Domain}ControllerDocs` 인터페이스의 OpenAPI 설명과 실제 요청·응답·상태 코드도 맞춘다. 정상 응답은 `BaseResponse(status, message, data)`, 오류는 현재 `ErrorDto` 형식을 따른다.
 - 예상 가능한 도메인 실패는 기존 `{Domain}ErrorCode`와 `CustomException`으로 표현한다. 입력 형식은 DTO 검증, 상태·소유권은 Service 또는 Entity에서 검사한다. 내부 예외 메시지나 스택을 클라이언트에 노출하지 않는다.
 - Entity·Repository 변경은 기존 JPA 매핑, 트랜잭션, 연관관계 로딩과 N+1 영향을 확인한다. 현재 운영 설정은 `ddl-auto: update`이고 Flyway 마이그레이션 체계가 없으므로 스키마 변경은 데이터·배포 영향을 별도로 검토한다.
-- 설정은 `application.yml`, `application-local.yml`, `application-prod.yml`과 관련 Java 설정을 함께 확인한다. 새 환경변수를 추가할 때 로컬·운영 설정을 맞추고 실제 비밀값은 저장소에 넣지 않는다. 현재 코드의 `@Value`를 무조건 다른 바인딩 방식으로 바꾸지 않는다.
+- 설정은 `application.yml`, `application-local.yml`, `application-dev.yml`, `application-prod.yml`과 관련 Java 설정을 함께 확인한다. 새 환경변수를 추가할 때 로컬·운영 설정을 맞추고 실제 비밀값은 저장소에 넣지 않는다. 현재 코드의 `@Value`를 무조건 다른 바인딩 방식으로 바꾸지 않는다.
 - `MdcLoggingFilter`의 `traceId`와 `GlobalExceptionHandler`의 오류 기록을 유지한다. 새 로그에 토큰·쿠키·요청 본문 전체를 넣지 않는다.
 
 ## 단계별 실행 경계

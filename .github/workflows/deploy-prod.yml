@@ -1,4 +1,4 @@
-name: Deploy to EC2
+name: Deploy to EC2 (prod)
 
 on:
   push:
@@ -8,9 +8,14 @@ permissions:
   contents: read
   packages: write
 
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: prod
 
     steps:
       # 1. 코드 체크아웃
@@ -37,8 +42,8 @@ jobs:
           push: true
           platforms: linux/amd64
           tags: |
-            ghcr.io/team-timo/timo-server:latest
-            ghcr.io/team-timo/timo-server:${{ github.sha }}
+            ghcr.io/team-timo/timo-server:prod
+            ghcr.io/team-timo/timo-server:prod-${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -49,9 +54,9 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
-          source: "deploy/docker-compose.prod.yml,deploy/deploy.sh,deploy/prometheus/prometheus.yml,deploy/grafana/provisioning/datasources/datasource.yml"
+          source: "deploy/prod/docker-compose.prod.yml,deploy/prod/deploy-prod.sh,deploy/prod/prometheus/prometheus.yml,deploy/prod/prometheus/rules/alerts.yml,deploy/prod/grafana/provisioning/datasources/datasource.yml"
           target: "~/timo-deploy/"
-          strip_components: 1
+          strip_components: 2
 
       # 6. EC2에 SSH 접속해서 Blue/Green 배포 실행
       - name: Deploy to EC2 (Blue/Green)
@@ -63,5 +68,5 @@ jobs:
           script: |
             echo "${{ secrets.GHCR_TOKEN }}" | sudo docker login ghcr.io -u "${{ secrets.GHCR_USERNAME }}" --password-stdin
             cd ~/timo-deploy
-            chmod +x deploy.sh
-            bash deploy.sh
+            chmod +x deploy-prod.sh
+            bash deploy-prod.sh
