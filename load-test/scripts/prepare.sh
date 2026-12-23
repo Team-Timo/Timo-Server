@@ -18,11 +18,11 @@ for USER_ID in $USER_IDS; do
 done
 
 SAVED=$(printf '%s' "$COMMANDS" | run_redis | grep -c '^OK' || true)
-(IFS=,; printf '[%s]' "${CODES[*]}") > "$OUT_DIR/codes.json"
 
 if [ "$SAVED" -ne "${#CODES[@]}" ]; then
   echo "로그인 코드 저장에 실패했습니다. 저장: $SAVED / ${#CODES[@]}" >&2
   exit 1
 fi
 
+(IFS=,; printf '[%s]' "${CODES[*]}") > "$OUT_DIR/codes.json"
 echo "[$TARGET] 계정 ${#CODES[@]}개와 로그인 코드 준비 완료 (10분 안에 테스트를 시작하세요)"
