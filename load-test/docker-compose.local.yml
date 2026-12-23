@@ -1,0 +1,72 @@
+name: timo-loadtest-local
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: timo-loadtest-mysql
+    environment:
+      - MYSQL_DATABASE=timo
+      - MYSQL_USER=timo
+      - MYSQL_PASSWORD=${LOCAL_DB_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${LOCAL_DB_PASSWORD}
+    volumes:
+      - ../deploy/dev/mysql/my.cnf:/etc/mysql/conf.d/timo.cnf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -utimo timo -e 'select 1'"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    container_name: timo-loadtest-redis
+
+  gemini-mock:
+    image: python:3.12-alpine
+    container_name: timo-loadtest-local-gemini-mock
+    command: python /mock/gemini_mock.py
+    environment:
+      - MOCK_DELAY_SECONDS=${MOCK_DELAY_SECONDS:-1.5}
+    volumes:
+      - ./mock:/mock:ro
+    mem_limit: 64m
+
+  app:
+    build: ..
+    image: timo-server:loadtest
+    container_name: timo-loadtest-app
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "127.0.0.1:18080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - INSTANCE_NAME=loadtest-local
+      - JAVA_OPTS=-Xms128m -Xmx384m -XX:+UseContainerSupport
+      - SERVER_TOMCAT_MBEANREGISTRY_ENABLED=true
+      - DB_URL=jdbc:mysql://mysql:3306/timo?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=UTF-8
+      - DB_USERNAME=timo
+      - DB_PASSWORD=${LOCAL_DB_PASSWORD}
+      - REDIS_HOST=redis
+      - JWT_SECRET=${LOCAL_JWT_SECRET}
+      - CALENDAR_TOKEN_ENCRYPTION_KEY=${LOCAL_CRYPTO_KEY}
+      - GOOGLE_CLIENT_ID=loadtest
+      - GOOGLE_CLIENT_SECRET=loadtest
+      - FRONTEND_URL=http://localhost:3000
+      - FRONTEND_URLS=http://localhost:3000
+      - CALENDAR_REDIRECT_ORIGINS=http://localhost:3000
+      - SWAGGER_USERNAME=loadtest
+      - SWAGGER_PASSWORD=${LOCAL_DB_PASSWORD}
+      - GEMINI_BASE_URL=http://gemini-mock:8090
+      - GEMINI_API_KEY=loadtest
+      - AI_MODEL_NAME=loadtest
+      - AI_USER_RPM=30
+      - AI_GLOBAL_RPM=1000
+      - AI_USER_RPD=1000
+      - AI_GLOBAL_RPD=10000
+      - AI_GLOBAL_TPM=1000000
+      - SENTRY_DSN=
+      - MIXPANEL_TOKEN=
