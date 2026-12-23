@@ -63,6 +63,7 @@ jwt:
 
 ai:
   gemini:
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
     api-key: ${GEMINI_API_KEY}
     model: ${AI_MODEL_NAME}
   rate-limit:

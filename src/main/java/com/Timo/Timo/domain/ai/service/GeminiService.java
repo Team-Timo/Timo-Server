@@ -21,13 +21,15 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class GeminiService {
 
-	private static final String GENERATE_CONTENT_URL =
-		"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent";
+	private static final String GENERATE_CONTENT_PATH = "/v1beta/models/{model}:generateContent";
 	private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(3);
 	private static final Duration READ_TIMEOUT = Duration.ofSeconds(10);
 
 	private final ObjectMapper objectMapper;
 	private final RestClient restClient = createRestClient();
+
+	@Value("${ai.gemini.base-url:https://generativelanguage.googleapis.com}")
+	private String baseUrl;
 
 	@Value("${ai.gemini.api-key:}")
 	private String apiKey;
@@ -54,7 +56,7 @@ public class GeminiService {
 		);
 
 		String response = restClient.post()
-			.uri(GENERATE_CONTENT_URL, model)
+			.uri(baseUrl + GENERATE_CONTENT_PATH, model)
 			.contentType(MediaType.APPLICATION_JSON)
 			.header("x-goog-api-key", apiKey)
 			.body(request)
