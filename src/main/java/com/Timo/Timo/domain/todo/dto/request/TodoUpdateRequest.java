@@ -12,6 +12,7 @@ import com.Timo.Timo.domain.todo.validation.ValidTodoTitle;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Size;
 
 public record TodoUpdateRequest(
 		TodoIcon icon,
@@ -37,6 +38,7 @@ public record TodoUpdateRequest(
 		Integer repeatDayOfMonth,
 
 		@Valid
+		@Size(max = 10)
 		List<TodoSubtaskUpdateRequest> subtasks
 ) {
 	public boolean hasNoUpdatableField() {

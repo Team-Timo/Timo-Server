@@ -14,6 +14,7 @@ import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.Length;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -33,7 +34,7 @@ public class Subtask extends BaseTimeEntity {
   @OnDelete(action = OnDeleteAction.CASCADE)
   private Todo todo;
 
-	@Column(name = "content", nullable = false, length = 20)
+	@Column(name = "content", nullable = false, length = Length.LONG32)
 	private String content;
 
 	@Column(name = "sort_order", nullable = false)

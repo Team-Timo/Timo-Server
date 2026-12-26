@@ -31,7 +31,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
@@ -41,7 +40,6 @@ import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.hibernate.Length;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
@@ -111,8 +109,7 @@ public class Todo extends BaseTimeEntity {
 	@Column(name = "tag_id")
 	private Long tagId;
 
-	@Lob
-	@Column(name = "memo", length = Length.LONG32)
+	@Column(name = "memo", length = 300)
 	private String memo;
 
 	@Enumerated(EnumType.STRING)
