@@ -7,7 +7,6 @@ import com.Timo.Timo.domain.todo.enums.RepeatType;
 import com.Timo.Timo.domain.todo.enums.TodoIcon;
 import com.Timo.Timo.domain.todo.enums.TodoPriority;
 import com.Timo.Timo.domain.todo.enums.Weekday;
-import com.Timo.Timo.domain.todo.validation.ValidSubtaskContent;
 import com.Timo.Timo.domain.todo.validation.ValidTodoTitle;
 
 import jakarta.validation.constraints.AssertTrue;
@@ -26,7 +25,7 @@ public record TodoCreateRequest(
 		String title,
 
 		@Size(max = 10)
-		List<@NotBlank @ValidSubtaskContent String> subtasks,
+		List<@NotBlank String> subtasks,
 
 		@NotNull
 		LocalDate date,
