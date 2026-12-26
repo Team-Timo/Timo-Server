@@ -25,6 +25,7 @@ public record TodoCreateRequest(
 		@ValidTodoTitle
 		String title,
 
+		@Size(max = 10)
 		List<@NotBlank @ValidSubtaskContent String> subtasks,
 
 		@NotNull
