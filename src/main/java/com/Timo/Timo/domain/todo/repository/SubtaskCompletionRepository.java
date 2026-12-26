@@ -33,7 +33,8 @@ public interface SubtaskCompletionRepository extends JpaRepository<SubtaskComple
 			+ "(select ti.id from TodoInstance ti where ti.todo.id = :todoId and ti.date >= :fromDate)")
 	void deleteByTodoIdAndDateFrom(@Param("todoId") Long todoId, @Param("fromDate") LocalDate fromDate);
 
-	@Modifying(clearAutomatically = true)
+	// 호출한 쪽에서 조회해 둔 투두를 이어서 수정하므로, 변경이 유실되지 않도록 영속성 컨텍스트를 비우지 않는다.
+	@Modifying
 	@Query("delete from SubtaskCompletion sc where sc.subtask.id in :subtaskIds")
 	void deleteBySubtaskIdIn(@Param("subtaskIds") Collection<Long> subtaskIds);
 }
