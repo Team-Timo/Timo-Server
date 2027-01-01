@@ -14,14 +14,12 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.hibernate.Length;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -60,8 +58,7 @@ public class TodoInstance extends BaseTimeEntity {
     @Column(name = "timer_status", nullable = false, length = 20)
     private TodoTimerStatus timerStatus = TodoTimerStatus.STOPPED;
 
-    @Lob
-    @Column(name = "memo", length = Length.LONG32)
+    @Column(name = "memo", length = 300)
     private String memo;
 
     public static TodoInstance of(Todo todo, LocalDate date, int sortOrder) {
