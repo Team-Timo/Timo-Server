@@ -7,6 +7,8 @@ if [ -n "$USER_IDS" ]; then
   echo "$USER_IDS" | sed 's/^/DEL ai:history:version:/' | run_redis > /dev/null
 fi
 
+run_redis <<< "DEL ai:quota:rpd:global:$(date -u +%F)" > /dev/null
+
 run_sql < "$ROOT_DIR/sql/cleanup.sql"
 rm -f "$OUT_DIR/codes.json"
 
