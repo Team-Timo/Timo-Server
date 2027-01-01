@@ -28,7 +28,7 @@ public class GeminiService {
 	private final ObjectMapper objectMapper;
 	private final RestClient restClient = createRestClient();
 
-	@Value("${ai.gemini.base-url:https://generativelanguage.googleapis.com}")
+	@Value("${ai.gemini.base-url}")
 	private String baseUrl;
 
 	@Value("${ai.gemini.api-key:}")

@@ -29,6 +29,10 @@ springdoc:
   default-produces-media-type: application/json
   default-consumes-media-type: application/json
 
+ai:
+  gemini:
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
+
 app:
   oauth2:
     callback-path: /oauth/callback
