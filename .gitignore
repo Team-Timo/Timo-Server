@@ -42,3 +42,6 @@ out/
 .env.*.local
 .env.*
 .env.docker
+
+# Load test
+load-test/.out/
