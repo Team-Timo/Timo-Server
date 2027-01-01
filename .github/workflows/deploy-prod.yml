@@ -20,7 +20,7 @@ jobs:
     steps:
       # 1. 코드 체크아웃
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # 2. Docker Buildx 설정
       - name: Set up Docker Buildx
@@ -36,7 +36,7 @@ jobs:
 
       # 4. Docker 이미지 빌드 + push
       - name: Build and Push Docker Image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
